@@ -161,6 +161,121 @@ void atualizarProduto(Produto produto[100], int totalProdutos)
 	{
 		case 1:
 		{
+			printf("\nDigite o ID do produto: ");
+			scanf("%d", &idProduto);
+			
+			i = procurarId(idProduto, produto, totalProdutos);
+			
+			break;
+		}
+		
+		case 2:
+		{
+			printf("\nDigite o Nome do produto: ");
+			scanf("%s", nomeProduto);
+			
+			i = procurarNome(nomeProduto, produto, totalProdutos);
+			
+			break;
+		}
+	}
+	
+	printf("\nEscolha o que voce quer atualizar: \n");
+	printf("1- ID\n2- Nome\n3- preco\n4- Quantidade minima de estoque\n\n");
+	scanf("%d", &opcaoAtualizacao);
+	
+	switch (opcaoAtualizacao)
+	{
+		case 1:
+		{
+			printf("\nDigite o novo ID: ");
+			scanf("%d", &produto[i].id);
+			break;
+		}
+
+		case 2:
+		{
+			printf("\nDigite o novo Nome: ");
+			scanf("%s", &produto[i].nome);
+			break;
+		}
+
+		case 3:
+		{
+			printf("\nDigite o novo Preco: ");
+			scanf("%f", &produto[i].preco);
+			break;
+		}
+
+		case 4:
+		{
+			printf("\nDigite a nova Quantidade minima de estoque: ");
+			scanf("%d", &produto[i].estoqueMinimo);
+			break;
+		}
+	}
+
+	printf("\nProduto atualizado com sucesso!");
+
+}
+
+void excluirProduto(Produto produto[100], int *totalProdutos)
+{
+	int opcao, idProduto, i;
+	char nomeProduto[50];
+
+ 	system("cls");
+
+	printf("Escolha uma das opcoes de busca: \n1- ID\n2- Nome\n\n");
+	scanf("%d", &opcao);
+
+	switch (opcao)
+	{
+		case 1:
+		{
+			printf("Digite o ID do produto: ");
+			scanf("%d", &idProduto);
+			
+			i = procurarId(idProduto, produto, *totalProdutos);
+			
+			break;
+		}
+		
+		case 2:
+		{
+			printf("Digite o Nome do produto: ");
+			scanf("%s", nomeProduto);
+			
+			i = procurarNome(nomeProduto, produto, *totalProdutos);
+			
+			break;
+		}
+	}
+	
+	for (int j = i; j < *totalProdutos - 1; j++)
+	{
+		produto[j] = produto[j + 1];
+	}
+	
+	(*totalProdutos)--;
+	
+	printf("\nProduto excluido com sucesso!");
+}
+
+void registrarEntrada(Produto produto[100], int totalProdutos)
+{
+	int opcao, idProduto, i, quantidade;
+	char nomeProduto[50];
+
+ 	system("cls");
+
+	printf("Escolha uma das opcoes de busca: \n1- ID\n2- Nome\n\n");
+	scanf("%d", &opcao);
+
+	switch (opcao)
+	{
+		case 1:
+		{
 			printf("Digite o ID do produto: ");
 			scanf("%d", &idProduto);
 			
@@ -180,43 +295,61 @@ void atualizarProduto(Produto produto[100], int totalProdutos)
 		}
 	}
 	
-	printf("\nEscolha o que voce quer atualizar: \n");
-	printf("1- ID\n2- Nome\n3- preco\n4- Quantidade minima de estoque\n\n");
-	scanf("%d", &opcaoAtualizacao);
+	printf("\nDigite a quantidade de entrada: ");
+	scanf("%d", &quantidade);
 	
-	switch (opcaoAtualizacao)
+	produto[i].quantEstoque += quantidade;
+	
+	printf("\nEntrada registrada com sucesso!");
+}
+
+void registrarSaida(Produto produto[100], int totalProdutos)
+{
+	int opcao, idProduto, i, quantidade;
+	char nomeProduto[50];
+
+ 	system("cls");
+
+	printf("Escolha uma das opcoes de busca: \n1- ID\n2- Nome\n\n");
+	scanf("%d", &opcao);
+
+	switch (opcao)
 	{
 		case 1:
 		{
-			printf("Digite o novo ID: ");
-			scanf("%d", &produto[i].id);
+			printf("Digite o ID do produto: ");
+			scanf("%d", &idProduto);
+			
+			i = procurarId(idProduto, produto, totalProdutos);
+			
 			break;
 		}
-
+		
 		case 2:
 		{
-			printf("Digite o novo Nome: ");
-			scanf("%s", &produto[i].nome);
-			break;
-		}
-
-		case 3:
-		{
-			printf("Digite o novo Preco: ");
-			scanf("%f", &produto[i].preco);
-			break;
-		}
-
-		case 4:
-		{
-			printf("Digite a nova Quantidade minima de estoque: ");
-			scanf("%d", &produto[i].estoqueMinimo);
+			printf("Digite o Nome do produto: ");
+			scanf("%s", nomeProduto);
+			
+			i = procurarNome(nomeProduto, produto, totalProdutos);
+			
 			break;
 		}
 	}
+	
+	printf("\nDigite a quantidade de saida: ");
+	scanf("%d", &quantidade);
+	
+	if (quantidade > produto[i].quantEstoque)
+	{
+		printf("\nErro: Quantidade em estoque insuficiente!");
+	}
 
-	printf("\nProduto atualizado com sucesso!");
-
+	else
+	{
+		produto[i].quantEstoque -= quantidade;
+		
+		printf("\nSaida registrada com sucesso!");
+	}
 }
 
 int main ()
@@ -251,6 +384,27 @@ int main ()
 				atualizarProduto(produto, totalProdutos);
 				sair();
 				break;	
+			}
+
+			case 4:
+			{
+				excluirProduto(produto, &totalProdutos);
+				sair();
+				break;
+			}
+
+			case 5:
+			{
+				registrarEntrada(produto, totalProdutos);
+				sair();
+				break;
+			}
+
+			case 6:
+			{
+				registrarSaida(produto, totalProdutos);
+				sair();
+				break;
 			}
 		}
 		
